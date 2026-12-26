@@ -1,17 +1,26 @@
 # 移动互联网软件工程实践
 
-2023 秋季 · MISE · HarmonyOS、ArkTS、Java
+**从 HarmonyOS 新闻列表到 Java 接口**　2023 秋季 · ArkTS · Java · MySQL
 
-仓库收录 HarmonyOS 应用练习和课程项目。可以先从新闻列表和详情页了解界面组织方式，再查看项目的后端接口。
+[应用模型](1/harmonyOS/) · [新闻阅读](1/news2/) · [课程项目](project/) · [参考样例](project/Frontend/Ref/)
 
-## 阅读路线
+## 先跟踪一次页面跳转
 
-| 内容 | 入口 |
-| --- | --- |
-| 应用模型 | [FA 示例](1/harmonyOS/test_FA/) · [Stage 示例](1/harmonyOS/test_stage/) |
-| 新闻阅读练习 | [新闻列表](1/news/) · [列表与详情页](1/news2/) |
-| 课程项目 | [Java 接口](project/project1/src/main/java/app/web/) · [数据访问](project/project1/src/main/java/app/data/) |
-| 数据库 | [MySQL 表结构](project/Backend/sql/) |
-| 参考材料 | [ArkTS 组件及示例](project/Frontend/Ref/) |
+在第二版新闻阅读练习里，对照下面三个文件，查看一条新闻怎样从数据源进入列表，再进入详情页。
 
-`project/Frontend/Ref/` 是参考资料目录。各示例保留原有说明和署名。数据库文件保留表结构，演示账号和业务记录应使用本地测试数据。
+| 层次 | 代码 | 问题 |
+| --- | --- | --- |
+| 数据 | [ListDataSource.ets](1/news2/entry/src/main/ets/viewmodel/ListDataSource.ets) | 列表从哪里读取数据？ |
+| 列表 | [ListPage.ets](1/news2/entry/src/main/ets/pages/ListPage.ets) | 页面如何组织新闻条目？ |
+| 详情 | [DetailPage.ets](1/news2/entry/src/main/ets/pages/DetailPage.ets) | 打开单篇新闻后显示哪些字段？ |
+
+还可对照[初版新闻列表](1/news/entry/src/main/ets/view/NewsList.ets)，或分别打开 [FA](1/harmonyOS/test_FA/) 和 [Stage](1/harmonyOS/test_stage/) 示例查看应用结构。
+
+## 课程项目的服务端
+
+- [PostAPIController](project/project1/src/main/java/app/web/PostAPIController.java) 提供帖子查询和写入入口，数据访问见 [PostRepo](project/project1/src/main/java/app/data/PostRepo.java)。
+- [Java 工程](project/project1/pom.xml) 与 [MySQL 表结构](project/Backend/sql/) 分开保存。演示时请使用自己的测试数据。
+
+## 如何打开
+
+在 DevEco Studio 中单独导入 `1/news/` 或 `1/news2/`，并核对对应 SDK。后端从 `project/project1/` 的 Maven 配置开始阅读。`project/Frontend/Ref/` 收录参考实现，各示例保留自己的文档和署名。
